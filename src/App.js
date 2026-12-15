@@ -65,7 +65,7 @@ function App() {
       </main>
       <footer id="contact" className="contact">
         <h2>Let's talk</h2>
-        <p>Open to Senior / SDE III backend engineering roles.</p>
+        <p>Senior Software Engineer at Quince, Bengaluru.</p>
         <div className="contact-links">
           <a className="btn-primary" href={`mailto:${personalInfo.email}`} onClick={handleEmailClick}>{personalInfo.email}</a>
           <a className="btn-secondary" href={personalInfo.linkedIn} target="_blank" rel="noopener noreferrer" onClick={handleLinkedInClick}><LinkedinIcon /> LinkedIn</a>

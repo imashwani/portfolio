@@ -39,6 +39,7 @@ html body{background:var(--bg);color:var(--text);font-family:'Merriweather',Geor
 .experience-card:hover{border-color:var(--accent2)}
 .company-header{display:flex;gap:16px;align-items:center;margin-bottom:16px}
 .company-logo{width:48px;height:48px;border-radius:10px;object-fit:contain;background:#fff;padding:4px}
+.company-logo-fallback{flex:0 0 48px;width:48px;height:48px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:700;font-size:1.4rem;color:var(--on-accent);background:linear-gradient(135deg,var(--accent),var(--accent2))}
 .company-info h3{margin:0;font-size:1.2rem;color:var(--text)}
 .position{color:var(--accent);font-weight:600;font-size:.95rem}
 .duration{color:var(--muted);font-size:.85rem}

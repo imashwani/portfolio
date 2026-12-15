@@ -20,7 +20,7 @@ const HeroSection = ({ personalInfo, handleViewWorkClick, handleDownloadResumeCl
         <div className="hero-bg"><span className="orb o1" /><span className="orb o2" /><span className="orb o3" /><span className="orb o4" /></div>
         <div className="hero-content">
           <div className="hero-text">
-            <span className="eyebrow"><span className="dot" /> Open to Senior / SDE III roles · Bengaluru</span>
+            <span className="eyebrow"><span className="dot" /> Senior Software Engineer at Quince · Bengaluru</span>
             <h1 className="hero-title">{personalInfo.name}</h1>
             <p className="hero-subtitle">{personalInfo.title}</p>
             <p className="hero-description">{personalInfo.description}</p>

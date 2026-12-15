@@ -8,11 +8,15 @@ const ExperienceSection = ({ experiences }) => {
         {experiences.map((exp) => (
           <div key={exp.id} className="experience-card">
             <div className="company-header">
-              <img 
-                src={process.env.PUBLIC_URL + exp.logo} 
-                alt={exp.company} 
-                className="company-logo" 
-              />
+              {exp.logo ? (
+                <img 
+                  src={process.env.PUBLIC_URL + exp.logo} 
+                  alt={exp.company} 
+                  className="company-logo" 
+                />
+              ) : (
+                <div className="company-logo-fallback" aria-hidden="true">{exp.company.trim().charAt(0)}</div>
+              )}
               <div className="company-info">
                 <h3>{exp.company}</h3>
                 <div className="position">{exp.position}</div>
