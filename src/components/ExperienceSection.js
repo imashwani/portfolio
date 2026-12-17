@@ -12,7 +12,7 @@ const ExperienceSection = ({ experiences }) => {
                 <img 
                   src={process.env.PUBLIC_URL + exp.logo} 
                   alt={exp.company} 
-                  className="company-logo" 
+                  className={`company-logo${exp.logoStyle === "appicon" ? " company-logo--appicon" : ""}`} 
                 />
               ) : (
                 <div className="company-logo-fallback" aria-hidden="true">{exp.company.trim().charAt(0)}</div>
