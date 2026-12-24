@@ -143,7 +143,7 @@ section.wrap{padding-top:92px}
 .sys-blurb{font-family:var(--sans);color:var(--text-soft);font-size:.95rem;line-height:1.6;max-width:74ch;margin:0 0 26px}
 
 .rail{position:relative;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:10px}
-.rail-track{position:absolute;left:24px;right:24px;top:20px;height:2px;border-radius:2px;
+.rail-track{position:absolute;left:23px;right:calc(100% / var(--n) - 23px);top:20px;height:2px;border-radius:2px;
   background:linear-gradient(90deg,rgba(127,178,240,.34),rgba(127,178,240,.08));overflow:hidden}
 .rail-pulse{position:absolute;top:-2px;left:-16%;width:14%;height:6px;border-radius:3px;
   background:linear-gradient(90deg,transparent,var(--accent-2));filter:blur(1px);animation:flow 3.6s linear infinite}
