@@ -1,77 +1,114 @@
-
 import React, { useEffect } from 'react';
 import './App.css';
-import { 
-  initGA, 
-  trackPageView, 
-  trackButtonClick, 
-  trackEmailClick, 
-  trackSocialClick, 
+import {
+  initGA,
+  trackPageView,
+  trackEmailClick,
+  trackSocialClick,
   trackDownload
 } from './analytics';
 import { config } from './config';
-import { personalInfo, experiences, skills, education, icons } from './data';
-import HeroSection from './components/HeroSection';
-import ExperienceSection from './components/ExperienceSection';
-import SkillsSection from './components/SkillsSection';
-import EducationSection from './components/EducationSection';
-
-const LinkedinIcon = icons.linkedin;
+import { personalInfo, stats, experiences, skills, education } from './data';
+import Nav from './components/Nav';
+import Hero from './components/Hero';
+import SystemMap from './components/SystemMap';
+import CaseStudies from './components/CaseStudies';
+import Experience from './components/Experience';
+import Stack from './components/Stack';
+import Education from './components/Education';
+import Contact from './components/Contact';
 
 function App() {
   useEffect(() => {
-    // Initialize Google Analytics if enabled
     if (config.ENABLE_ANALYTICS && config.GA_TRACKING_ID !== 'G-7Z52HLG2DM') {
       initGA(config.GA_TRACKING_ID);
-      
-      // Track initial page view
       trackPageView(window.location.pathname, config.SITE_NAME);
     }
   }, []);
 
-  const handleViewWorkClick = () => {
-    trackButtonClick('View My Work');
-    document.getElementById('experience').scrollIntoView({ behavior: 'smooth' });
-  };
+  // Scroll progress bar
+  useEffect(() => {
+    const bar = document.getElementById('scroll-progress');
+    if (!bar) return undefined;
+    const onScroll = () => {
+      const h = document.documentElement;
+      const max = h.scrollHeight - h.clientHeight;
+      bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
-  const handleDownloadResumeClick = () => {
-    trackDownload('Ashwani_Prasad_Resume.pdf');
-  };
+  // Reveal on scroll: only elements that start below the fold
+  useEffect(() => {
+    if (!('IntersectionObserver' in window)) return undefined;
+    const targets = Array.from(document.querySelectorAll('.reveal')).filter(
+      (el) => el.getBoundingClientRect().top > window.innerHeight * 0.92
+    );
+    targets.forEach((el) => el.classList.add('pre'));
+    if (!targets.length) return undefined;
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in');
+            entry.target.classList.remove('pre');
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { rootMargin: '0px 0px -8% 0px', threshold: 0.06 }
+    );
+    targets.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
 
-  const handleEmailClick = () => {
-    trackEmailClick();
-  };
+  // Highlight the section currently in view
+  useEffect(() => {
+    if (!('IntersectionObserver' in window)) return undefined;
+    const links = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
+    const sections = links
+      .map((a) => document.querySelector(a.getAttribute('href')))
+      .filter(Boolean);
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          links.forEach((l) => {
+            l.classList.toggle('active', l.getAttribute('href') === '#' + entry.target.id);
+          });
+        });
+      },
+      { rootMargin: '-45% 0px -50% 0px' }
+    );
+    sections.forEach((s) => io.observe(s));
+    return () => io.disconnect();
+  }, []);
 
-  const handleLinkedInClick = () => {
-    trackSocialClick('LinkedIn', 'https://www.linkedin.com/in/ashwani-prasad/');
-  };
+  const onResume = () => trackDownload('Ashwani_Prasad_Resume.pdf');
+  const onEmail = () => trackEmailClick();
+  const onLinkedIn = () => trackSocialClick('LinkedIn', personalInfo.linkedIn);
 
   return (
     <div className="App">
-      <HeroSection 
+      <a className="skip" href="#main">Skip to content</a>
+      <Nav name={personalInfo.name} resume={personalInfo.resume} onResume={onResume} />
+      <Hero
         personalInfo={personalInfo}
-        handleViewWorkClick={handleViewWorkClick}
-        handleDownloadResumeClick={handleDownloadResumeClick}
-        handleEmailClick={handleEmailClick}
-        handleLinkedInClick={handleLinkedInClick}
+        stats={stats}
+        onDownloadResume={onResume}
+        onEmail={onEmail}
+        onLinkedIn={onLinkedIn}
       />
-
-      <main className="main-content">
-        <div className="container">
-          <ExperienceSection experiences={experiences} />
-          <SkillsSection skills={skills} />
-          <EducationSection education={education} />
-        </div>
+      <main id="main">
+        <SystemMap />
+        <CaseStudies />
+        <Experience experiences={experiences} />
+        <Stack skills={skills} />
+        <Education education={education} />
       </main>
-      <footer id="contact" className="contact">
-        <h2>Let's talk</h2>
-        <p>Senior Software Engineer at Quince, Bengaluru.</p>
-        <div className="contact-links">
-          <a className="btn-primary" href={`mailto:${personalInfo.email}`} onClick={handleEmailClick}>{personalInfo.email}</a>
-          <a className="btn-secondary" href={personalInfo.linkedIn} target="_blank" rel="noopener noreferrer" onClick={handleLinkedInClick}><LinkedinIcon /> LinkedIn</a>
-        </div>
-        <div className="foot">© {new Date().getFullYear()} Ashwani Prasad</div>
-      </footer>
+      <Contact personalInfo={personalInfo} onEmail={onEmail} onLinkedIn={onLinkedIn} />
     </div>
   );
 }
